@@ -660,18 +660,48 @@ a {
 	margin: -4px;
 }
 
-/* Folded contents under "In short" on narrower screens */
-.contents-fold summary {
+/* Section bar under the header below 1280px: the current section and
+   "n of N"; opens to the timeline as a panel over the page */
+.section-bar summary {
 	cursor: pointer;
 	list-style: none;
+	transition: background-color 150ms;
 }
 
-.contents-fold summary::-webkit-details-marker {
+.section-bar summary::-webkit-details-marker {
 	display: none;
 }
 
-.contents-fold summary:hover .contents-icon {
+.section-bar summary:hover {
+	background-color: rgb(255 255 255 / 0.03);
+}
+
+.section-bar summary:hover .contents-icon {
 	color: var(--color-amber-100);
+}
+
+.section-bar summary:focus-visible {
+	outline-offset: -2px;
+}
+
+.section-panel {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	max-height: calc(100dvh - 7rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-block: 1px solid rgb(248 247 231 / 0.15);
+	background: var(--color-dark-forest);
+	box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.5);
+}
+
+/* Headings clear the taller header (56px + the 40px section bar) */
+@media (max-width: 79.99rem) {
+	body:has(.section-bar) .article-body :is(h2, h3, h4) {
+		scroll-margin-top: 7.5rem;
+	}
 }
 
 /* A registration-mark plus that folds to a minus when open */
@@ -705,7 +735,7 @@ a {
 	transition: transform 200ms ease-out;
 }
 
-.contents-fold[open] .contents-icon::after {
+.section-bar[open] .contents-icon::after {
 	transform: scaleY(0);
 }
 

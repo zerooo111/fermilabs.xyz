@@ -26,9 +26,10 @@ export const PUBLISHER = {
 	sameAs: ["https://x.com/FermiLabs", "https://fermi.trade", "https://seldonfromfermi.substack.com"],
 };
 
-// Article pages pass progress: a lichen reading-progress line along the
-// header's bottom edge, driven by src/toc.js
-const header = ({ progress = false } = {}) => `
+// Article pages pass progress (a lichen reading-progress line along the
+// header's bottom edge) and, below 1280px, a section bar: the current
+// section's name, opening to the contents timeline. src/toc.js drives both.
+const header = ({ progress = false, bar = "" } = {}) => `
     <header class="sticky top-0 z-20 w-full border-b border-rock/15 bg-dark-forest/95 md:bg-dark-forest/80 md:backdrop-blur-lg">
       <nav class="frame flex h-14 items-stretch justify-between">
         <a href="/" class="flex items-center gap-2.5 pl-5 hover:text-amber-200 md:pl-10">
@@ -41,7 +42,7 @@ const header = ({ progress = false } = {}) => `
           <a href="/whitepaper.pdf" target="_blank" rel="noreferrer" class="${NAV_LINK} max-sm:hidden">Whitepaper</a>
           <a href="https://fermi.trade" target="_blank" rel="noreferrer" class="${NAV_LINK}">Trade</a>
         </div>
-      </nav>${progress ? '\n      <div class="read-progress" aria-hidden="true"></div>' : ""}
+      </nav>${bar}${progress ? '\n      <div class="read-progress" aria-hidden="true"></div>' : ""}
     </header>`;
 
 const footer = () => `
@@ -197,7 +198,7 @@ export function articlePage(a, articles) {
 	};
 
 	// Contents as a reading timeline: sticky in the right margin on wide
-	// screens, folded under "In short" below that. Fewer than three sections
+	// screens, in a section bar under the header below that. Fewer than three sections
 	// get only the reading-progress line under the header. src/toc.js fills
 	// the rail as you read; without JS it is a plain list of links.
 	const hasToc = a.toc.length >= 3;
@@ -219,17 +220,19 @@ export function articlePage(a, articles) {
             </nav>
           </aside>`
 		: "";
-	const contentsCompact = hasToc
+	const sectionBar = hasToc
 		? `
-            <details class="contents-fold mt-10 border-y border-rock/15 xl:hidden">
-              <summary class="flex min-h-12 items-center gap-4 py-3">
-                <span class="${LABEL}">Contents</span>
-                <span class="ml-auto text-sm text-rock/65">${a.toc.length} sections</span>
-                <span class="contents-icon" aria-hidden="true"></span>
-              </summary>
-              <nav aria-label="Contents" class="pb-5">${timeline()}
-              </nav>
-            </details>`
+      <details class="section-bar border-t border-rock/15 xl:hidden">
+        <summary class="frame flex h-10 items-center gap-3 px-5 text-sm md:px-10">
+          <span class="section-bar-name min-w-0 truncate">Contents</span>
+          <span class="section-bar-count ml-auto shrink-0 text-rock/65 tabular-nums">${a.toc.length} sections</span>
+          <span class="contents-icon" aria-hidden="true"></span>
+        </summary>
+        <nav aria-label="Contents" class="section-panel">
+          <div class="frame px-5 pt-3 pb-4 md:px-10">${timeline()}
+          </div>
+        </nav>
+      </details>`
 		: "";
 
 	const titleSize =
@@ -294,7 +297,7 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
     <noscript><link rel="stylesheet" href="${FONTS}" /></noscript>
     ${jsonLd(ld)}
   </head>
-  <body>${header({ progress: true })}
+  <body>${header({ progress: true, bar: sectionBar })}
 
     <main>
       <article class="w-full border-b border-rock/15">
@@ -324,7 +327,7 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
               <p class="mt-2 font-serif text-lg leading-relaxed text-rock/90 md:text-[1.1875rem]">${esc(a.summary)}</p>
             </section>`
 								: ""
-						}${contentsCompact}
+						}
             <div class="article-body mt-10 md:mt-12">
 ${a.html}
             </div>
