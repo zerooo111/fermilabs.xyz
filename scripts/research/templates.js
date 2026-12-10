@@ -9,7 +9,7 @@ const jsonLd = (data) =>
 	`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
 const FONTS =
-	"https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap";
+	"https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap";
 
 // Small uppercase label above sidebar lists
 const LABEL = "text-xs font-medium tracking-[0.14em] text-rock/65 uppercase";
@@ -215,7 +215,7 @@ export function articlePage(a, articles) {
 	const contentsAside = hasToc
 		? `
           <aside class="hidden xl:block">
-            <nav aria-label="Contents" class="tl-aside sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col gap-4 pl-12">
+            <nav aria-label="Contents" class="tl-aside sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col gap-4">
               <span class="${LABEL}">Contents</span>${timeline()}
             </nav>
           </aside>`
@@ -301,9 +301,9 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
 
     <main>
       <article class="w-full border-b border-rock/15">
-        <div class="frame grid grid-cols-[1fr_minmax(0,42rem)_1fr] px-5 pt-10 pb-16 md:px-10 md:pt-16 md:pb-20">
-          <div class="col-start-2">
-            <header>
+        <div class="frame px-5 pt-10 pb-16 md:px-10 md:pt-16 md:pb-20${hasToc ? " xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-16" : ""}">
+          <div class="min-w-0">
+            <header class="max-w-[52rem]">
               <nav aria-label="Breadcrumb" data-intro class="text-sm text-rock/70">
                 <ol class="flex flex-wrap items-center gap-2">
                   <li><a href="/research/" class="link">Research</a></li>
@@ -311,7 +311,7 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
                 </ol>
               </nav>
               <h1 data-intro class="mt-5 font-serif ${titleSize} font-light tracking-[-0.025em] text-balance">${esc(a.title)}</h1>
-              ${a.subtitle ? `<p data-intro class="mt-4 font-serif text-xl leading-snug text-rock/75 text-pretty md:text-[1.375rem]">${esc(a.subtitle)}</p>` : ""}
+              ${a.subtitle ? `<p data-intro class="mt-4 text-lg leading-snug text-rock/75 text-pretty md:text-xl">${esc(a.subtitle)}</p>` : ""}
               <p data-intro class="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-rock/70">
                 <span>By <a href="${esc(a.author.url)}" target="_blank" rel="noreferrer author" class="link">${esc(a.author.name)}</a></span>
                 <span aria-hidden="true" class="text-rock/30">&middot;</span>
@@ -322,16 +322,16 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
             </header>
             ${
 							a.summary
-								? `<section aria-labelledby="in-short" class="mt-10 border-l-2 border-lichen pl-5">
+								? `<section aria-labelledby="in-short" class="mt-10 max-w-[46rem] border-l-2 border-lichen pl-5">
               <h2 id="in-short" class="text-xs font-medium tracking-[0.14em] text-lichen uppercase">In short</h2>
-              <p class="mt-2 font-serif text-lg leading-relaxed text-rock/90 md:text-[1.1875rem]">${esc(a.summary)}</p>
+              <p class="mt-2 text-base leading-relaxed text-rock/90 md:text-[1.0625rem]">${esc(a.summary)}</p>
             </section>`
 								: ""
 						}
             <div class="article-body mt-10 md:mt-12">
 ${a.html}
             </div>
-            <footer class="mt-14 flex flex-col gap-2 border-t border-rock/15 pt-6 text-sm text-rock/70">
+            <footer class="mt-14 flex max-w-[46rem] flex-col gap-2 border-t border-rock/15 pt-6 text-sm text-rock/70">
               <p>Filed under ${topics.map((t) => `<a href="/research/#${t.id}" class="link">${esc(t.name)}</a>`).join(", ")}</p>
               <p>New research goes out by email. <a href="https://seldonfromfermi.substack.com/subscribe" target="_blank" rel="noreferrer" class="link text-amber-200">Subscribe on Substack</a></p>
             </footer>
@@ -343,7 +343,7 @@ ${
 		? `
       <section class="w-full border-b border-rock/15" aria-label="More research">
         <div class="frame reg px-5 py-12 md:px-10 md:py-16">
-          <div class="mx-auto flex max-w-[42rem] flex-col gap-12">${
+          <div class="flex max-w-[46rem] flex-col gap-12">${
 						related.length
 							? `
             <div>

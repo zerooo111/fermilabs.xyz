@@ -366,25 +366,29 @@ a {
 	}
 }
 
-/* Article pages (generated from content/research): one centred serif
-   reading column. */
+/* Article pages (generated from content/research): a left-aligned reading
+   column, sans body text with serif headings. Text keeps a ~75 character
+   measure; figures may widen into the free space beside it. */
 .article-body {
-	max-width: 42rem;
-	font-family: var(--font-serif);
-	font-size: 1.1875rem;
-	line-height: 1.7;
+	font-family: var(--font-sans);
+	font-size: 1.0625rem;
+	line-height: 1.75;
 	color: rgb(248 247 231 / 0.88);
 	overflow-wrap: break-word;
 }
 
 @media (min-width: 768px) {
 	.article-body {
-		font-size: 1.25rem;
+		font-size: 1.125rem;
 	}
 }
 
 .article-body > * + * {
 	margin-top: 1.15em;
+}
+
+.article-body > :not(figure) {
+	max-width: 46rem;
 }
 
 .article-body h2,
@@ -393,6 +397,7 @@ a {
 	position: relative;
 	scroll-margin-top: 5rem;
 	color: var(--color-rock);
+	font-family: var(--font-serif);
 	font-weight: 300;
 	letter-spacing: -0.015em;
 	text-wrap: balance;
@@ -402,13 +407,13 @@ a {
 	margin-top: 2.2em;
 	padding-top: 1em;
 	border-top: 1px solid rgb(248 247 231 / 0.15);
-	font-size: 1.85em;
+	font-size: 1.95em;
 	line-height: 1.15;
 }
 
 .article-body h3 {
 	margin-top: 1.8em;
-	font-size: 1.4em;
+	font-size: 1.5em;
 	line-height: 1.25;
 }
 
@@ -507,10 +512,12 @@ a {
 }
 
 .article-body figure {
+	max-width: 60rem;
 	margin-block: 2em;
 }
 
-/* Images sit flush: the column width, or their own width if narrower.
+/* Images sit flush and left-aligned: up to the content width, or their own
+   width if narrower.
    A hairline keeps light diagrams from bleeding into the page. */
 .article-body figure img {
 	display: block;
@@ -518,18 +525,17 @@ a {
 	max-width: 100%;
 	height: auto;
 	max-height: 80vh;
-	margin-inline: auto;
 	border: 1px solid rgb(248 247 231 / 0.15);
 	box-sizing: border-box;
 }
 
 .article-body figcaption {
+	max-width: 46rem;
 	margin-top: 0.75rem;
 	font-family: var(--font-sans);
 	font-size: 0.875rem;
 	line-height: 1.5;
 	color: rgb(248 247 231 / 0.7);
-	text-align: center;
 }
 
 .article-body hr {
