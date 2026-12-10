@@ -51,6 +51,8 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://fermilabs.xyz" />
+    <link rel="alternate" type="application/rss+xml" href="https://fermilabs.xyz/research/feed.xml" title="Fermi Labs Research" />
+    <!-- research:org -->
 
     <link rel="apple-touch-icon" href="/logo.svg" />
     <link rel="manifest" href="/manifest.json" />
@@ -149,9 +151,9 @@
               <div class="flex flex-col gap-1.5">
                 <div class="flex flex-wrap items-baseline gap-x-3">
                   <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100 md:text-3xl">Market microstructure</h3>
-                  <span class="text-sm text-rock/55">3 articles</span>
+                  <span class="text-sm text-rock/55"><!-- research:count-label:market-microstructure --></span>
                 </div>
-                <p class="text-rock/60">Latest: Fermi v1: Designing a FIFO perps exchange on Solana</p>
+                <p class="text-rock/60"><!-- research:latest:market-microstructure --></p>
               </div>
               <svg class="card-arrow size-12 shrink-0 md:size-16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
             </div>
@@ -167,9 +169,9 @@
               <div class="flex flex-col gap-1.5">
                 <div class="flex flex-wrap items-baseline gap-x-3">
                   <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100 md:text-3xl">Verifiable sequencing</h3>
-                  <span class="text-sm text-rock/55">2 articles</span>
+                  <span class="text-sm text-rock/55"><!-- research:count-label:verifiable-sequencing --></span>
                 </div>
-                <p class="text-rock/60">Latest: Verifiable ordering on Blockchains - Proof of Sequence (POSq)</p>
+                <p class="text-rock/60"><!-- research:latest:verifiable-sequencing --></p>
               </div>
               <svg class="card-arrow size-12 shrink-0 md:size-16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
             </div>
@@ -185,9 +187,9 @@
               <div class="flex flex-col gap-1.5">
                 <div class="flex flex-wrap items-baseline gap-x-3">
                   <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100 md:text-3xl">Market making</h3>
-                  <span class="text-sm text-rock/55">In progress</span>
+                  <span class="text-sm text-rock/55"><!-- research:count-label:market-making --></span>
                 </div>
-                <p class="text-rock/60">Liquidity provision and quoting on low-latency venues.</p>
+                <p class="text-rock/60"><!-- research:latest:market-making --></p>
               </div>
               <svg class="card-arrow size-12 shrink-0 md:size-16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
             </div>
@@ -203,9 +205,9 @@
               <div class="flex flex-col gap-1.5">
                 <div class="flex flex-wrap items-baseline gap-x-3">
                   <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100 md:text-3xl">Low-level Rust optimizations</h3>
-                  <span class="text-sm text-rock/55">In progress</span>
+                  <span class="text-sm text-rock/55"><!-- research:count-label:rust-optimizations --></span>
                 </div>
-                <p class="text-rock/60">Memory layout, allocation and lock-free design on the hot path.</p>
+                <p class="text-rock/60"><!-- research:latest:rust-optimizations --></p>
               </div>
               <svg class="card-arrow size-12 shrink-0 md:size-16" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
             </div>
@@ -255,6 +257,7 @@
           <div class="flex items-center gap-6">
             <a href="https://x.com/FermiLabs" target="_blank" rel="noreferrer" class="hover:text-amber-100">X</a>
             <a href="https://discord.gg/kNcktKSk7u" target="_blank" rel="noreferrer" class="hover:text-amber-100">Discord</a>
+            <a href="/research/feed.xml" class="hover:text-amber-100">RSS</a>
             <a href="https://seldonfromfermi.substack.com" target="_blank" rel="noreferrer" class="hover:text-amber-100">Substack</a>
           </div>
         </div>

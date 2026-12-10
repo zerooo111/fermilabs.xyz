@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#185038" />
     <meta
       name="description"
-      content="Fermi Labs research on market microstructure, verifiable sequencing, market making and low-level Rust optimizations."
+      content="Fermi Labs research on market microstructure, verifiable sequencing, market making, low-level Rust optimizations and Fermi Trade."
     />
     <meta
       name="keywords"
@@ -25,7 +25,7 @@
     />
     <meta
       property="og:description"
-      content="Fermi Labs research on market microstructure, verifiable sequencing, market making and low-level Rust optimizations."
+      content="Fermi Labs research on market microstructure, verifiable sequencing, market making, low-level Rust optimizations and Fermi Trade."
     />
     <meta property="og:image" content="https://fermilabs.xyz/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -44,7 +44,7 @@
     />
     <meta
       property="twitter:description"
-      content="Fermi Labs research on market microstructure, verifiable sequencing, market making and low-level Rust optimizations."
+      content="Fermi Labs research on market microstructure, verifiable sequencing, market making, low-level Rust optimizations and Fermi Trade."
     />
     <meta property="twitter:image" content="https://fermilabs.xyz/og.jpg" />
     <meta property="twitter:image:alt" content="Fermi Labs: Engineering high performance distributed systems" />
@@ -55,6 +55,8 @@
     <link rel="apple-touch-icon" href="/logo.svg" />
     <link rel="manifest" href="/manifest.json" />
     <title>Research - Fermi Labs</title>
+    <link rel="alternate" type="application/rss+xml" href="https://fermilabs.xyz/research/feed.xml" title="Fermi Labs Research" />
+    <!-- research:jsonld -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,13 +88,14 @@
           <h1 data-intro class="font-serif text-[clamp(2.75rem,7vw,6.25rem)] leading-[1.15] font-light tracking-[-0.03em]">Research</h1>
           <div data-intro class="mt-6 flex flex-col gap-4 border-t border-rock/15 pt-6 md:mt-8">
             <p class="max-w-2xl text-lg leading-relaxed text-amber-200 md:text-xl">
-              Notes from engineering high performance distributed systems, grouped by topic. Articles open on Substack.
+              Notes from engineering high performance distributed systems, grouped by topic. New articles also go out by email on <a href="https://seldonfromfermi.substack.com" target="_blank" rel="noreferrer" class="link">Substack</a>.
             </p>
             <ul class="flex flex-wrap gap-x-8 gap-y-3" aria-label="Topics">
-            <li><a href="#market-microstructure" class="link">Market microstructure</a> <span class="text-rock/50">4</span></li>
-            <li><a href="#verifiable-sequencing" class="link">Verifiable sequencing</a> <span class="text-rock/50">2</span></li>
-            <li><a href="#market-making" class="link">Market making</a> <span class="text-rock/50">soon</span></li>
-            <li><a href="#rust-optimizations" class="link">Low-level Rust optimizations</a> <span class="text-rock/50">soon</span></li>
+            <li><a href="#market-microstructure" class="link">Market microstructure</a> <span class="text-rock/50"><!-- research:count:market-microstructure --></span></li>
+            <li><a href="#verifiable-sequencing" class="link">Verifiable sequencing</a> <span class="text-rock/50"><!-- research:count:verifiable-sequencing --></span></li>
+            <li><a href="#market-making" class="link">Market making</a> <span class="text-rock/50"><!-- research:count:market-making --></span></li>
+            <li><a href="#rust-optimizations" class="link">Low-level Rust optimizations</a> <span class="text-rock/50"><!-- research:count:rust-optimizations --></span></li>
+            <li><a href="#fermi-trade" class="link">Fermi Trade</a> <span class="text-rock/50"><!-- research:count:fermi-trade --></span></li>
             </ul>
           </div>
         </div>
@@ -114,47 +117,7 @@
               <svg class="bp h-auto w-full" viewBox="0 0 320 160" role="img" aria-label="Order book depth: bids and asks either side of the spread"><line x1="20" y1="130" x2="300" y2="130" class="soft" /><line x1="160" y1="34" x2="160" y2="130" class="soft dash" /><rect x="142" y="112" width="8" height="18" class="accent" /><rect x="170" y="112" width="8" height="18" class="accent" /><rect x="130" y="100" width="8" height="30" /><rect x="182" y="100" width="8" height="30" /><rect x="118" y="86" width="8" height="44" /><rect x="194" y="86" width="8" height="44" /><rect x="106" y="78" width="8" height="52" /><rect x="206" y="78" width="8" height="52" /><rect x="94" y="64" width="8" height="66" /><rect x="218" y="64" width="8" height="66" /><rect x="82" y="56" width="8" height="74" /><rect x="230" y="56" width="8" height="74" /><rect x="70" y="44" width="8" height="86" /><rect x="242" y="44" width="8" height="86" /><rect x="58" y="34" width="8" height="96" /><rect x="254" y="34" width="8" height="96" /><line x1="150" y1="26" x2="170" y2="26" class="accent" /><line x1="150" y1="22" x2="150" y2="30" class="accent" /><line x1="170" y1="22" x2="170" y2="30" class="accent" /><text x="160.0" y="16" text-anchor="middle">spread</text><text x="58" y="148">bids</text><text x="262" y="148" text-anchor="end">asks</text><text x="160" y="148" text-anchor="middle">mid</text></svg>
             </div>
           </div>
-          <ul class="lg:col-span-8 lg:border-l lg:border-rock/15">
-            <li class="border-b border-rock/15">
-              <a href="/research/rwa-perps-execution-quality.pdf" target="_blank" rel="noreferrer" class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <time datetime="2026-11-26" class="col-start-1 text-sm text-rock/55 md:pt-1.5">Nov 26, 2026</time>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">RWA Perps Execution Quality</h3>
-                <p class="text-rock/60">Paper (PDF)</p>
-                </div>
-                <svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
-              </a>
-            </li>
-            <li class="border-b border-rock/15">
-              <a href="https://seldonfromfermi.substack.com/p/fermi-v1-designing-a-fifo-perps-exchange" target="_blank" rel="noreferrer" class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <time datetime="2026-04-14" class="col-start-1 text-sm text-rock/55 md:pt-1.5">Apr 14, 2026</time>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">Fermi v1: Designing a FIFO perps exchange on Solana</h3>
-                </div>
-                <svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
-              </a>
-            </li>
-            <li class="border-b border-rock/15">
-              <a href="https://seldonfromfermi.substack.com/p/the-market-structure-wars" target="_blank" rel="noreferrer" class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <time datetime="2026-02-19" class="col-start-1 text-sm text-rock/55 md:pt-1.5">Feb 19, 2026</time>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">The Market Structure Wars</h3>
-                <p class="text-rock/60">What's the ideal way to match orders and execute trades?</p>
-                </div>
-                <svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
-              </a>
-            </li>
-            <li class="border-b border-rock/15">
-              <a href="https://seldonfromfermi.substack.com/p/the-blockchain-capital-markets-roadmap" target="_blank" rel="noreferrer" class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <time datetime="2026-02-03" class="col-start-1 text-sm text-rock/55 md:pt-1.5">Feb 3, 2026</time>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">The Blockchain Capital Markets Roadmap</h3>
-                <p class="text-rock/60">How blockchains will achieve NASDAQ like market microstructure without trusted intermediaries.</p>
-                </div>
-                <svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
-              </a>
-            </li>
-          </ul>
+          <!-- research:list:market-microstructure -->
         </div>
       </section>
       <section id="verifiable-sequencing" class="w-full scroll-mt-14 border-b border-rock/15">
@@ -166,28 +129,7 @@
               <svg class="bp h-auto w-full" viewBox="0 0 320 160" role="img" aria-label="Transactions linked by hashes into a provable sequence"><line x1="20" y1="34" x2="306" y2="34" class="soft" /><line x1="46" y1="30" x2="46" y2="38" class="soft" /><text x="46" y="24" text-anchor="middle">t0</text><rect x="20" y="52" width="52" height="40" /><text x="46" y="70" text-anchor="middle">tx 0</text><text x="46" y="84" text-anchor="middle" opacity="0.7">genesis</text><line x1="72" y1="72" x2="98" y2="72" /><polyline points="93,68 98,72 93,76" /><line x1="124" y1="30" x2="124" y2="38" class="soft" /><text x="124" y="24" text-anchor="middle">t1</text><rect x="98" y="52" width="52" height="40" /><text x="124" y="70" text-anchor="middle">tx 1</text><text x="124" y="84" text-anchor="middle" opacity="0.7">h(tx 0)</text><line x1="150" y1="72" x2="176" y2="72" /><polyline points="171,68 176,72 171,76" /><line x1="202" y1="30" x2="202" y2="38" class="soft" /><text x="202" y="24" text-anchor="middle">t2</text><rect x="176" y="52" width="52" height="40" /><text x="202" y="70" text-anchor="middle">tx 2</text><text x="202" y="84" text-anchor="middle" opacity="0.7">h(tx 1)</text><line x1="228" y1="72" x2="254" y2="72" /><polyline points="249,68 254,72 249,76" /><line x1="280" y1="30" x2="280" y2="38" class="soft" /><text x="280" y="24" text-anchor="middle">t3</text><rect x="254" y="52" width="52" height="40" class="accent" /><text x="280" y="70" text-anchor="middle">tx 3</text><text x="280" y="84" text-anchor="middle" opacity="0.7">h(tx 2)</text><path d="M20 110 v6 h286 v-6" class="dash" /><text x="163" y="134" text-anchor="middle">proof of sequence</text></svg>
             </div>
           </div>
-          <ul class="lg:col-span-8 lg:border-l lg:border-rock/15">
-            <li class="border-b border-rock/15">
-              <a href="https://seldonfromfermi.substack.com/p/verifiable-ordering-on-blockchains" target="_blank" rel="noreferrer" class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <time datetime="2026-03-08" class="col-start-1 text-sm text-rock/55 md:pt-1.5">Mar 8, 2026</time>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">Verifiable ordering on Blockchains - Proof of Sequence (POSq)</h3>
-                <p class="text-rock/60">The core internal timekeeping mechanism behind Continuum Chain's FIFO guarantees</p>
-                </div>
-                <svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
-              </a>
-            </li>
-            <li class="border-b border-rock/15">
-              <a href="https://seldonfromfermi.substack.com/p/continuum-the-blockchain-for-trading" target="_blank" rel="noreferrer" class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <time datetime="2026-03-08" class="col-start-1 text-sm text-rock/55 md:pt-1.5">Mar 8, 2026</time>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">Continuum - The Blockchain for Trading</h3>
-                <p class="text-rock/60">TradFi meets DeFi</p>
-                </div>
-                <svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>
-              </a>
-            </li>
-          </ul>
+          <!-- research:list:verifiable-sequencing -->
         </div>
       </section>
       <section id="market-making" class="w-full scroll-mt-14 border-b border-rock/15">
@@ -199,13 +141,7 @@
               <svg class="bp h-auto w-full" viewBox="0 0 320 160" role="img" aria-label="Bid and ask quotes tracking the mid price at a fixed spread"><line x1="30" y1="20" x2="30" y2="135" class="soft" /><line x1="30" y1="135" x2="300" y2="135" class="soft" /><polyline points="30,82 60,74 90,88 120,72 150,66 180,80 210,62 240,70 270,56" class="soft dash" /><polyline points="30,66 60,58 90,72 120,56 150,50 180,64 210,46 240,54 270,40" class="accent" /><polyline points="30,98 60,90 90,104 120,88 150,82 180,96 210,78 240,86 270,72" /><line x1="150" y1="50" x2="150" y2="82" /><line x1="146" y1="50" x2="154" y2="50" /><line x1="146" y1="82" x2="154" y2="82" /><text x="150" y="42" text-anchor="middle">spread</text><text x="278" y="43">ask</text><text x="278" y="59">mid</text><text x="278" y="75">bid</text><text x="300" y="150" text-anchor="end">time</text></svg>
             </div>
           </div>
-          <div class="lg:col-span-8 lg:border-l lg:border-rock/15">
-            <p class="border-b border-rock/15 px-5 md:px-10 py-6 text-rock/65">
-              The first article is in progress.
-              <a href="https://seldonfromfermi.substack.com" target="_blank" rel="noreferrer" class="link">Subscribe on Substack</a>
-              to get it when it's published.
-            </p>
-          </div>
+          <!-- research:list:market-making -->
         </div>
       </section>
       <section id="rust-optimizations" class="w-full scroll-mt-14 border-b border-rock/15">
@@ -217,13 +153,19 @@
               <svg class="bp h-auto w-full" viewBox="0 0 320 160" role="img" aria-label="Struct fields packed into a single 64 byte cache line"><rect x="20" y="60" width="35" height="32" class="accent" /><text x="37.5" y="80" text-anchor="middle">price</text><rect x="55" y="60" width="35" height="32" class="accent" /><text x="72.5" y="80" text-anchor="middle">qty</text><rect x="90" y="60" width="35" height="32" /><text x="107.5" y="80" text-anchor="middle">id</text><rect x="125" y="60" width="35" height="32" /><text x="142.5" y="80" text-anchor="middle">ts</text><rect x="160" y="60" width="35" height="32" /><text x="177.5" y="80" text-anchor="middle">next</text><rect x="195" y="60" width="35" height="32" /><text x="212.5" y="80" text-anchor="middle">prev</text><rect x="230" y="60" width="35" height="32" /><text x="247.5" y="80" text-anchor="middle">flags</text><rect x="265" y="60" width="35" height="32" class="soft dash" /><text x="282.5" y="80" text-anchor="middle">pad</text><line x1="20" y1="48" x2="20" y2="56" class="soft" /><text x="20" y="42" text-anchor="middle">0</text><line x1="160" y1="48" x2="160" y2="56" class="soft" /><text x="160" y="42" text-anchor="middle">32</text><line x1="300" y1="48" x2="300" y2="56" class="soft" /><text x="300" y="42" text-anchor="middle">64</text><line x1="20" y1="104" x2="90" y2="104" class="accent" /><line x1="20" y1="100" x2="20" y2="108" class="accent" /><line x1="90" y1="100" x2="90" y2="108" class="accent" /><text x="55.0" y="120" text-anchor="middle">hot fields</text><line x1="20" y1="136" x2="300" y2="136" /><line x1="20" y1="132" x2="20" y2="140" /><line x1="300" y1="132" x2="300" y2="140" /><text x="160.0" y="152" text-anchor="middle">64 B cache line</text></svg>
             </div>
           </div>
-          <div class="lg:col-span-8 lg:border-l lg:border-rock/15">
-            <p class="border-b border-rock/15 px-5 md:px-10 py-6 text-rock/65">
-              The first article is in progress.
-              <a href="https://seldonfromfermi.substack.com" target="_blank" rel="noreferrer" class="link">Subscribe on Substack</a>
-              to get it when it's published.
-            </p>
+          <!-- research:list:rust-optimizations -->
+        </div>
+      </section>
+      <section id="fermi-trade" class="w-full scroll-mt-14 border-b border-rock/15">
+        <div class="frame reg grid lg:grid-cols-12">
+          <div class="flex flex-col gap-5 border-b border-rock/15 px-5 md:px-10 py-8 md:py-10 lg:col-span-4 lg:border-b-0">
+            <h2 class="font-serif text-3xl leading-tight font-light tracking-[-0.02em] md:text-4xl">Fermi Trade</h2>
+            <p class="-mt-2 text-rock/65">Launches, listings and incentive programs on <a href="https://fermi.trade" target="_blank" rel="noreferrer" class="link">Fermi Trade</a>.</p>
+            <div class="blueprint border border-rock/15 p-4">
+              <svg class="bp h-auto w-full" viewBox="0 0 320 160" role="img" aria-label="Price candles on a perpetuals chart"><line x1="20" y1="136" x2="300" y2="136" class="soft" /><line x1="20" y1="20" x2="20" y2="136" class="soft" /><line x1="44" y1="78" x2="44" y2="118" /><rect x="38" y="88" width="12" height="22" /><line x1="72" y1="70" x2="72" y2="108" /><rect x="66" y="78" width="12" height="20" /><line x1="100" y1="82" x2="100" y2="120" /><rect x="94" y="90" width="12" height="18" /><line x1="128" y1="64" x2="128" y2="100" /><rect x="122" y="70" width="12" height="22" /><line x1="156" y1="56" x2="156" y2="92" /><rect x="150" y="62" width="12" height="18" /><line x1="184" y1="60" x2="184" y2="98" /><rect x="178" y="68" width="12" height="20" /><line x1="212" y1="44" x2="212" y2="84" class="accent" /><rect x="206" y="50" width="12" height="24" class="accent" /><line x1="240" y1="36" x2="240" y2="72" class="accent" /><rect x="234" y="42" width="12" height="20" class="accent" /><line x1="268" y1="26" x2="268" y2="64" class="accent" /><rect x="262" y="32" width="12" height="22" class="fill" /><line x1="20" y1="43" x2="300" y2="43" class="soft dash" /><text x="300" y="36" text-anchor="end">mark</text><text x="300" y="152" text-anchor="end">time</text></svg>
+            </div>
           </div>
+          <!-- research:list:fermi-trade -->
         </div>
       </section>
     </main>
@@ -238,6 +180,7 @@
           <div class="flex items-center gap-6">
             <a href="https://x.com/FermiLabs" target="_blank" rel="noreferrer" class="hover:text-amber-100">X</a>
             <a href="https://discord.gg/kNcktKSk7u" target="_blank" rel="noreferrer" class="hover:text-amber-100">Discord</a>
+            <a href="/research/feed.xml" class="hover:text-amber-100">RSS</a>
             <a href="https://seldonfromfermi.substack.com" target="_blank" rel="noreferrer" class="hover:text-amber-100">Substack</a>
           </div>
         </div>

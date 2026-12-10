@@ -36,7 +36,7 @@ bun run test       # Run tests with Vitest
 - **Tailwind CSS v4**: Utility-first styling
 
 ### Architecture
-- **HTML-first approach**: All content structure is in index.html and research/index.html
+- **HTML-first approach**: All content structure is in index.html and research/index.html; articles are Markdown built into static HTML pages at build time
 - **Progressive enhancement**: JavaScript enhances the experience but isn't required
 - **Lazy loading**: Animations are loaded on demand to reduce initial bundle
 - **Minimal JS**: Only ~4KB initial JS for basic setup
@@ -60,7 +60,10 @@ bun run test       # Run tests with Vitest
 ### File Structure
 ```
 index.html              # Landing page
-research/index.html     # Research page: Substack articles grouped by topic
+research/index.html     # Research page: articles grouped by topic (lists filled at build time)
+content/research/*.md   # Articles, one Markdown file each (see "Research articles" below)
+scripts/research/       # Vite plugin that builds article pages, feeds and share images
+public/research/img/    # Article images (WebP), one folder per article
 src/
   main.js              # Entry point - year, lazy loads animations
   styles.css           # Tailwind imports and theme tokens
@@ -73,5 +76,34 @@ public/dither/         # Pre-rendered Bayer dither PNGs (section bands, footer, 
 ### Key Features
 - **Sequencer field**: Bayer-dithered canvas where transactions drift in, queue at a gate and leave in FIFO lanes; reacts to the pointer, pauses offscreen, renders a still frame for reduced motion
 - **Layout**: Pages sit in a `.frame` (1280px, ruled sides); sections are separated by rules with `.reg` registration marks. Illustrations are inline blueprint SVGs styled by `.bp`
-- **Research page**: Articles are hardcoded; add new Substack posts to research/index.html and update counts on the landing page
+- **Research page**: Lists, topic counts and the landing page's "Latest" lines are generated from content/research via `<!-- research:... -->` markers
+
+## Research articles
+
+Articles are self-hosted for SEO: fermilabs.xyz is the canonical home, Substack is the email newsletter.
+
+To add one, create `content/research/<slug>.md` (the slug is the URL: `/research/<slug>/`):
+
+```markdown
+---
+title: "Article title"
+subtitle: ""                      # optional, shown under the title
+description: "Under 160 characters. Used for search results and link previews."
+summary: "Two or three sentences answering what the article says. Shown as 'In short' and given to AI assistants."
+date: 2026-12-08
+updated: 2026-12-10               # optional, when the content changes materially
+author: Seldon                    # an entry in AUTHORS in scripts/research/content.js
+topics: [market-microstructure]   # ids from TOPICS in scripts/research/content.js
+substack: https://seldonfromfermi.substack.com/p/<slug>   # optional
+---
+
+Body in Markdown. Use ## for sections (they become the table of contents).
+
+![Alt text describing the image](/research/img/<slug>/1.webp "Optional caption")
+```
+
+- Images go in `public/research/img/<slug>/` as WebP (`magick in.png -resize '1600x>' -quality 82 out.webp`); width/height are read at build time.
+- A file with `href:` and no body (e.g. a PDF paper in public/research/) is listed but gets no page.
+- The build generates `research/<slug>/index.html` (gitignored; don't edit), `sitemap.xml`, `research/feed.xml` (RSS), `llms.txt`, `llms-full.txt`, `research/<slug>.md` and a share image at `research/og/<slug>.png`. The dev server serves all of them.
+- Publish here first, then send the Substack newsletter with a link back to the fermilabs.xyz page.
 

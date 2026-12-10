@@ -7,3 +7,6 @@ count.txt
 .env
 .nitro
 .tanstack
+
+# Article pages, generated from content/research by scripts/research
+research/*/
