@@ -214,7 +214,7 @@ export function articlePage(a, articles) {
                 </div></div>`;
 	const contentsAside = hasToc
 		? `
-          <aside class="hidden xl:block">
+          <aside class="hidden xl:order-first xl:block">
             <nav aria-label="Contents" class="tl-aside sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col gap-4">
               <span class="${LABEL}">Contents</span>${timeline()}
             </nav>
@@ -234,6 +234,16 @@ export function articlePage(a, articles) {
         </nav>
       </details>`
 		: "";
+
+	// With contents: the column sits beside the timeline from 1280px and is
+	// centred below that. Without: one centred column at every width.
+	const COLUMN = hasToc
+		? "mx-auto w-full max-w-[46rem] min-w-0 xl:mx-0 xl:max-w-none"
+		: "mx-auto w-full max-w-[46rem] min-w-0";
+	// Related and newer/older links line up with the text column above
+	const MORE = hasToc
+		? "mx-auto w-full max-w-[46rem] xl:mr-0 xl:ml-[19rem]"
+		: "mx-auto w-full max-w-[46rem]";
 
 	const titleSize =
 		a.title.length > 48
@@ -301,8 +311,8 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
 
     <main>
       <article class="w-full border-b border-rock/15">
-        <div class="frame px-5 pt-10 pb-16 md:px-10 md:pt-16 md:pb-20${hasToc ? " xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-16" : ""}">
-          <div class="min-w-0">
+        <div class="frame px-5 pt-10 pb-16 md:px-10 md:pt-16 md:pb-20${hasToc ? " xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-16" : ""}">
+          <div class="${COLUMN}">
             <header class="max-w-[52rem]">
               <nav aria-label="Breadcrumb" data-intro class="text-sm text-rock/70">
                 <ol class="flex flex-wrap items-center gap-2">
@@ -343,7 +353,7 @@ ${
 		? `
       <section class="w-full border-b border-rock/15" aria-label="More research">
         <div class="frame reg px-5 py-12 md:px-10 md:py-16">
-          <div class="flex max-w-[46rem] flex-col gap-12">${
+          <div class="${MORE} flex flex-col gap-12">${
 						related.length
 							? `
             <div>
