@@ -8,6 +8,13 @@ const reducedMotion = window.matchMedia(
 	"(prefers-reduced-motion: reduce)",
 ).matches;
 
+// Article pages: reading progress and the contents timeline
+if (document.querySelector(".article-body")) {
+	import("./toc.js")
+		.then(({ initReading }) => initReading())
+		.catch((error) => console.error("Failed to load reading progress:", error));
+}
+
 // Run work once the browser is idle so it never competes with first paint
 const whenIdle = (fn) =>
 	"requestIdleCallback" in window

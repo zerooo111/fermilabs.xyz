@@ -34,6 +34,14 @@ a {
 	}
 }
 
+/* Jumps to anchors snap instead of gliding when motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+	html,
+	body {
+		scroll-behavior: auto;
+	}
+}
+
 @layer components {
 	.link {
 		@apply underline decoration-rock/30 underline-offset-[0.2em] decoration-1 transition-colors duration-150 hover:decoration-amber-200 hover:text-amber-100;
@@ -358,8 +366,8 @@ a {
 	}
 }
 
-/* Article pages (generated from content/research). A serif reading column;
-   figures sit on the blueprint card colour so light and dark charts both read. */
+/* Article pages (generated from content/research): one centred serif
+   reading column. */
 .article-body {
 	max-width: 42rem;
 	font-family: var(--font-serif);
@@ -412,15 +420,19 @@ a {
 
 .article-body .anchor {
 	margin-left: 0.35em;
-	color: rgb(248 247 231 / 0.3);
+	color: rgb(248 247 231 / 0.65);
 	text-decoration: none;
 	opacity: 0;
-	transition: opacity 150ms ease-out;
+	transition: opacity 150ms ease-out, color 150ms;
 }
 
 .article-body :is(h2, h3, h4):hover .anchor,
 .article-body .anchor:focus-visible {
 	opacity: 1;
+}
+
+.article-body .anchor:is(:hover, :focus-visible) {
+	color: var(--color-amber-200);
 }
 
 .article-body a:not(.anchor) {
@@ -459,7 +471,7 @@ a {
 }
 
 .article-body li::marker {
-	color: rgb(248 247 231 / 0.45);
+	color: rgb(248 247 231 / 0.65);
 }
 
 .article-body blockquote {
@@ -498,6 +510,8 @@ a {
 	margin-block: 2em;
 }
 
+/* Images sit flush: the column width, or their own width if narrower.
+   A hairline keeps light diagrams from bleeding into the page. */
 .article-body figure img {
 	display: block;
 	width: auto;
@@ -505,9 +519,7 @@ a {
 	height: auto;
 	max-height: 80vh;
 	margin-inline: auto;
-	padding: 0.75rem;
 	border: 1px solid rgb(248 247 231 / 0.15);
-	background: rgb(21 70 49);
 	box-sizing: border-box;
 }
 
@@ -516,11 +528,191 @@ a {
 	font-family: var(--font-sans);
 	font-size: 0.875rem;
 	line-height: 1.5;
-	color: rgb(248 247 231 / 0.6);
+	color: rgb(248 247 231 / 0.7);
 	text-align: center;
 }
 
 .article-body hr {
 	border: 0;
 	border-top: 1px solid rgb(248 247 231 / 0.15);
+}
+
+/* Reading progress along the bottom edge of the sticky header. Shown on
+   article pages unless the contents timeline is in the margin. */
+.read-progress {
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	left: 0;
+	height: 2px;
+	background: var(--color-lichen);
+	transform: scaleX(0);
+	transform-origin: left;
+	pointer-events: none;
+}
+
+@media (min-width: 80rem) {
+	body:has(.tl-aside) .read-progress {
+		display: none;
+	}
+}
+
+/* Contents as a reading timeline: a 1px rail with a square node per section.
+   src/toc.js fills the rail in lichen as you read (continuously, between
+   nodes), fills the nodes you've passed and rings the current one
+   (aria-current="location"). Without JS it's a plain list on an empty rail. */
+.tl {
+	min-height: 0;
+	font-size: 0.875rem;
+	line-height: 1.4;
+}
+
+.tl-track {
+	position: relative;
+}
+
+/* From the first node's centre down to a ruler tick under the last label */
+.tl-rail {
+	position: absolute;
+	top: 1.05rem;
+	bottom: 0;
+	left: 4px;
+	width: 1px;
+	background: rgb(248 247 231 / 0.15);
+}
+
+.tl-rail::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: -3px;
+	width: 7px;
+	height: 1px;
+	background: rgb(248 247 231 / 0.4);
+}
+
+.tl-fill {
+	position: absolute;
+	inset: 0;
+	background: var(--color-lichen);
+	transform: scaleY(0);
+	transform-origin: top;
+}
+
+.tl ol {
+	padding-bottom: 0.75rem;
+}
+
+.tl a {
+	display: grid;
+	grid-template-columns: 9px 1fr;
+	column-gap: 0.875rem;
+	align-items: start;
+	padding-block: 0.4375rem;
+	color: rgb(248 247 231 / 0.7);
+	text-wrap: pretty;
+	transition: color 150ms;
+}
+
+.tl-node {
+	position: relative;
+	width: 9px;
+	height: 9px;
+	margin-top: calc((1.4em - 9px) / 2);
+	border: 1px solid rgb(248 247 231 / 0.5);
+	background: var(--color-dark-forest);
+	transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+}
+
+.tl a:hover {
+	color: var(--color-amber-100);
+}
+
+.tl a:hover .tl-node {
+	border-color: var(--color-amber-200);
+}
+
+.tl a[data-read] .tl-node,
+.tl a[aria-current="location"] .tl-node {
+	border-color: var(--color-lichen);
+	background: var(--color-lichen);
+}
+
+.tl a[aria-current="location"] {
+	color: var(--color-rock);
+}
+
+.tl a[aria-current="location"] .tl-node {
+	box-shadow: 0 0 0 2px var(--color-dark-forest), 0 0 0 3px var(--color-lichen);
+}
+
+.tl a:focus-visible {
+	outline-offset: 2px;
+}
+
+/* The margin timeline scrolls on its own when taller than the screen */
+.tl-aside .tl {
+	position: relative;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+	padding: 4px;
+	margin: -4px;
+}
+
+/* Folded contents under "In short" on narrower screens */
+.contents-fold summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.contents-fold summary::-webkit-details-marker {
+	display: none;
+}
+
+.contents-fold summary:hover .contents-icon {
+	color: var(--color-amber-100);
+}
+
+/* A registration-mark plus that folds to a minus when open */
+.contents-icon {
+	position: relative;
+	width: 11px;
+	height: 11px;
+	flex-shrink: 0;
+	color: var(--color-amber-200);
+}
+
+.contents-icon::before,
+.contents-icon::after {
+	content: "";
+	position: absolute;
+	background: currentColor;
+}
+
+.contents-icon::before {
+	top: 5px;
+	left: 0;
+	width: 11px;
+	height: 1px;
+}
+
+.contents-icon::after {
+	top: 0;
+	left: 5px;
+	width: 1px;
+	height: 11px;
+	transition: transform 200ms ease-out;
+}
+
+.contents-fold[open] .contents-icon::after {
+	transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tl a,
+	.tl-node,
+	.contents-icon::after {
+		transition: none;
+	}
 }

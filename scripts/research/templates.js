@@ -11,6 +11,9 @@ const jsonLd = (data) =>
 const FONTS =
 	"https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap";
 
+// Small uppercase label above sidebar lists
+const LABEL = "text-xs font-medium tracking-[0.14em] text-rock/65 uppercase";
+
 const NAV_LINK =
 	"flex h-full items-center border-l border-rock/15 px-4 hover:bg-white/5 hover:text-amber-100 sm:px-6";
 
@@ -23,7 +26,9 @@ export const PUBLISHER = {
 	sameAs: ["https://x.com/FermiLabs", "https://fermi.trade", "https://seldonfromfermi.substack.com"],
 };
 
-const header = () => `
+// Article pages pass progress: a lichen reading-progress line along the
+// header's bottom edge, driven by src/toc.js
+const header = ({ progress = false } = {}) => `
     <header class="sticky top-0 z-20 w-full border-b border-rock/15 bg-dark-forest/95 md:bg-dark-forest/80 md:backdrop-blur-lg">
       <nav class="frame flex h-14 items-stretch justify-between">
         <a href="/" class="flex items-center gap-2.5 pl-5 hover:text-amber-200 md:pl-10">
@@ -36,14 +41,14 @@ const header = () => `
           <a href="/whitepaper.pdf" target="_blank" rel="noreferrer" class="${NAV_LINK} max-sm:hidden">Whitepaper</a>
           <a href="https://fermi.trade" target="_blank" rel="noreferrer" class="${NAV_LINK}">Trade</a>
         </div>
-      </nav>
+      </nav>${progress ? '\n      <div class="read-progress" aria-hidden="true"></div>' : ""}
     </header>`;
 
 const footer = () => `
     <footer class="w-full">
       <div class="frame reg border-t border-rock/15">
         <div class="dither-footer" aria-hidden="true"></div>
-        <div class="flex flex-col gap-4 border-t border-rock/15 px-5 md:px-10 py-6 text-sm text-rock/60 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-4 border-t border-rock/15 px-5 md:px-10 py-6 text-sm text-rock/70 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; <span id="year">2026</span> Fermi Labs</p>
           <div class="flex items-center gap-6">
             <a href="https://x.com/FermiLabs" target="_blank" rel="noreferrer" class="hover:text-amber-100">X</a>
@@ -57,27 +62,24 @@ const footer = () => `
 
     <div class="noise-overlay" aria-hidden="true"></div>`;
 
-const ARROW_OUT =
-	'<svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M13 35 35 13M17 13h18v18" /></svg>';
-const ARROW_IN =
-	'<svg class="card-arrow col-start-2 row-span-2 row-start-1 size-10 shrink-0 self-center md:col-start-3 md:row-span-1 md:size-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M8 24h30M26 12l12 12-12 12" /></svg>';
+const EXTERNAL =
+	'<svg class="ml-1.5 inline size-[0.6em] align-baseline text-rock/70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" /></svg>';
 
-/** One row in a research list. */
+/** One row in a research list: date and reading time, title, short description. */
 export function listItem(a) {
 	const attrs = a.external ? ' target="_blank" rel="noreferrer"' : "";
 	const meta = a.external ? esc(a.subtitle || "Link") : `${a.minutes} min read`;
 	return `
             <li class="border-b border-rock/15">
-              <a href="${esc(a.url)}"${attrs} class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 px-5 md:px-10 py-6 hover:bg-white/[0.03] md:grid-cols-[8rem_1fr_auto] md:gap-x-8">
-                <div class="col-start-1 flex gap-3 text-sm text-rock/55 md:flex-col md:gap-1 md:pt-1.5">
+              <a href="${esc(a.url)}"${attrs} class="group grid gap-x-8 gap-y-1.5 px-5 py-5 hover:bg-white/[0.03] md:grid-cols-[7rem_1fr] md:px-10 md:py-6">
+                <div class="flex gap-3 text-sm text-rock/70 md:flex-col md:gap-0.5 md:pt-1">
                   <time datetime="${a.date}">${formatDate(a.date)}</time>
                   <span>${meta}</span>
                 </div>
-                <div class="col-start-1 md:col-start-2 flex flex-col gap-1.5">
-                  <h3 class="font-serif text-2xl tracking-[-0.01em] group-hover:text-amber-100">${esc(a.title)}</h3>
-                  ${a.external ? "" : `<p class="text-rock/60">${esc(a.description)}</p>`}
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-serif text-xl leading-snug tracking-[-0.01em] text-balance group-hover:text-amber-100 md:text-[1.375rem]">${esc(a.title)}${a.external ? EXTERNAL : ""}</h3>
+                  ${a.external ? "" : `<p class="line-clamp-2 text-[0.9375rem] leading-relaxed text-rock/75">${esc(a.description)}</p>`}
                 </div>
-                ${a.external ? ARROW_OUT : ARROW_IN}
               </a>
             </li>`;
 }
@@ -194,23 +196,54 @@ export function articlePage(a, articles) {
 		],
 	};
 
-	const toc = a.toc.length
+	// Contents as a reading timeline: sticky in the right margin on wide
+	// screens, folded under "In short" below that. Fewer than three sections
+	// get only the reading-progress line under the header. src/toc.js fills
+	// the rail as you read; without JS it is a plain list of links.
+	const hasToc = a.toc.length >= 3;
+	const timeline = () => `
+                <div class="tl"><div class="tl-track">
+                  <span class="tl-rail" aria-hidden="true"><span class="tl-fill"></span></span>
+                  <ol>${a.toc
+										.map(
+											(h) =>
+												`<li><a href="#${h.id}"><span class="tl-node" aria-hidden="true"></span><span>${esc(h.text)}</span></a></li>`,
+										)
+										.join("")}</ol>
+                </div></div>`;
+	const contentsAside = hasToc
 		? `
-              <nav aria-label="On this page" class="flex flex-col gap-3">
-                <span class="text-xs font-medium tracking-[0.14em] text-rock/50 uppercase">On this page</span>
-                <ol class="toc flex flex-col gap-2 text-sm text-rock/65">${a.toc
-									.map((h) => `<li><a href="#${h.id}" class="hover:text-amber-100">${esc(h.text)}</a></li>`)
-									.join("")}</ol>
-              </nav>`
+          <aside class="hidden xl:block">
+            <nav aria-label="Contents" class="tl-aside sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col gap-4 pl-12">
+              <span class="${LABEL}">Contents</span>${timeline()}
+            </nav>
+          </aside>`
 		: "";
+	const contentsCompact = hasToc
+		? `
+            <details class="contents-fold mt-10 border-y border-rock/15 xl:hidden">
+              <summary class="flex min-h-12 items-center gap-4 py-3">
+                <span class="${LABEL}">Contents</span>
+                <span class="ml-auto text-sm text-rock/65">${a.toc.length} sections</span>
+                <span class="contents-icon" aria-hidden="true"></span>
+              </summary>
+              <nav aria-label="Contents" class="pb-5">${timeline()}
+              </nav>
+            </details>`
+		: "";
+
+	const titleSize =
+		a.title.length > 48
+			? "text-[clamp(1.875rem,3.6vw,2.625rem)] leading-[1.15]"
+			: "text-[clamp(2.125rem,4.4vw,3.25rem)] leading-[1.1]";
 
 	const pager = [newer && ["Newer", newer], older && ["Older", older]]
 		.filter(Boolean)
 		.map(
 			([label, b]) => `
-            <a href="${b.url}" class="group flex flex-col gap-1.5 bg-dark-forest px-5 md:px-10 py-6 hover:bg-[rgb(29_86_61)]">
-              <span class="text-sm text-rock/55">${label}</span>
-              <span class="font-serif text-xl tracking-[-0.01em] group-hover:text-amber-100">${esc(b.title)}</span>
+            <a href="${b.url}" class="group flex flex-col gap-1 ${label === "Older" ? "sm:col-start-2 sm:text-right" : ""}">
+              <span class="text-sm text-rock/70">${label === "Newer" ? "&larr; Newer" : "Older &rarr;"}</span>
+              <span class="font-serif text-lg leading-snug text-balance group-hover:text-amber-100">${esc(b.title)}</span>
             </a>`,
 		)
 		.join("");
@@ -261,82 +294,81 @@ ${topics.map((t) => `    <meta property="article:section" content="${esc(t.name)
     <noscript><link rel="stylesheet" href="${FONTS}" /></noscript>
     ${jsonLd(ld)}
   </head>
-  <body>${header()}
+  <body>${header({ progress: true })}
 
     <main>
-      <article>
-        <header class="w-full border-b border-rock/15">
-          <div class="frame px-5 md:px-10 pt-8 pb-8 md:pt-12 md:pb-10">
-            <nav aria-label="Breadcrumb" data-intro class="text-sm text-rock/60">
-              <ol class="flex flex-wrap items-center gap-2">
-                <li><a href="/research/" class="link">Research</a></li>
-                ${primary ? `<li aria-hidden="true" class="text-rock/30">/</li><li><a href="/research/#${primary.id}" class="link">${esc(primary.name)}</a></li>` : ""}
-              </ol>
-            </nav>
-            <h1 data-intro class="mt-6 max-w-5xl font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.08] font-light tracking-[-0.03em] text-balance">${esc(a.title)}</h1>
-            ${a.subtitle ? `<p data-intro class="mt-5 max-w-3xl text-lg leading-relaxed text-amber-200 md:text-xl">${esc(a.subtitle)}</p>` : ""}
-            <p data-intro class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-rock/15 pt-5 text-sm text-rock/60">
-              <span>By <a href="${esc(a.author.url)}" target="_blank" rel="noreferrer author" class="link">${esc(a.author.name)}</a></span>
-              <span aria-hidden="true" class="text-rock/30">/</span>
-              <time datetime="${a.date}">${formatDate(a.date)}</time>
-              <span aria-hidden="true" class="text-rock/30">/</span>
-              <span>${a.minutes} min read</span>
-            </p>
-          </div>
-        </header>
-
-        <div class="w-full border-b border-rock/15">
-          <div class="frame reg grid lg:grid-cols-12">
-            <aside class="hidden border-r border-rock/15 px-10 py-12 lg:col-span-3 lg:block">
-              <div class="sticky top-24 flex flex-col gap-8">${toc}
-                <div class="flex flex-col gap-3">
-                  <span class="text-xs font-medium tracking-[0.14em] text-rock/50 uppercase">Topics</span>
-                  <ul class="flex flex-col gap-2 text-sm">${topics
-										.map((t) => `<li><a href="/research/#${t.id}" class="link text-rock/75">${esc(t.name)}</a></li>`)
-										.join("")}</ul>
-                </div>
-              </div>
-            </aside>
-            <div class="px-5 md:px-10 py-10 md:py-12 lg:col-span-9">
-              ${
-								a.summary
-									? `<section aria-labelledby="in-short" class="blueprint mb-10 max-w-[42rem] border border-rock/15 p-5 md:p-6">
-                <h2 id="in-short" class="text-xs font-medium tracking-[0.14em] text-lichen uppercase">In short</h2>
-                <p class="mt-3 font-serif text-lg leading-relaxed text-rock/90 md:text-xl">${esc(a.summary)}</p>
-              </section>`
-									: ""
-							}
-              <div class="article-body">
+      <article class="w-full border-b border-rock/15">
+        <div class="frame grid grid-cols-[1fr_minmax(0,42rem)_1fr] px-5 pt-10 pb-16 md:px-10 md:pt-16 md:pb-20">
+          <div class="col-start-2">
+            <header>
+              <nav aria-label="Breadcrumb" data-intro class="text-sm text-rock/70">
+                <ol class="flex flex-wrap items-center gap-2">
+                  <li><a href="/research/" class="link">Research</a></li>
+                  ${primary ? `<li aria-hidden="true" class="text-rock/30">/</li><li><a href="/research/#${primary.id}" class="link">${esc(primary.name)}</a></li>` : ""}
+                </ol>
+              </nav>
+              <h1 data-intro class="mt-5 font-serif ${titleSize} font-light tracking-[-0.025em] text-balance">${esc(a.title)}</h1>
+              ${a.subtitle ? `<p data-intro class="mt-4 font-serif text-xl leading-snug text-rock/75 text-pretty md:text-[1.375rem]">${esc(a.subtitle)}</p>` : ""}
+              <p data-intro class="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-rock/70">
+                <span>By <a href="${esc(a.author.url)}" target="_blank" rel="noreferrer author" class="link">${esc(a.author.name)}</a></span>
+                <span aria-hidden="true" class="text-rock/30">&middot;</span>
+                <time datetime="${a.date}">${formatDate(a.date)}</time>
+                <span aria-hidden="true" class="text-rock/30">&middot;</span>
+                <span>${a.minutes} min read</span>
+              </p>
+            </header>
+            ${
+							a.summary
+								? `<section aria-labelledby="in-short" class="mt-10 border-l-2 border-lichen pl-5">
+              <h2 id="in-short" class="text-xs font-medium tracking-[0.14em] text-lichen uppercase">In short</h2>
+              <p class="mt-2 font-serif text-lg leading-relaxed text-rock/90 md:text-[1.1875rem]">${esc(a.summary)}</p>
+            </section>`
+								: ""
+						}${contentsCompact}
+            <div class="article-body mt-10 md:mt-12">
 ${a.html}
-              </div>
-              <aside class="mt-12 flex max-w-[42rem] flex-col gap-3 border-t border-rock/15 pt-6 text-rock/70 sm:flex-row sm:items-center sm:justify-between">
-                <p>Get new research from Fermi Labs by email.</p>
-                <a href="https://seldonfromfermi.substack.com/subscribe" target="_blank" rel="noreferrer" class="link shrink-0 text-amber-200">Subscribe on Substack</a>
-              </aside>
             </div>
-          </div>
+            <footer class="mt-14 flex flex-col gap-2 border-t border-rock/15 pt-6 text-sm text-rock/70">
+              <p>Filed under ${topics.map((t) => `<a href="/research/#${t.id}" class="link">${esc(t.name)}</a>`).join(", ")}</p>
+              <p>New research goes out by email. <a href="https://seldonfromfermi.substack.com/subscribe" target="_blank" rel="noreferrer" class="link text-amber-200">Subscribe on Substack</a></p>
+            </footer>
+          </div>${contentsAside}
         </div>
       </article>
 ${
-	related.length
+	related.length || pager
 		? `
-      <section class="w-full border-b border-rock/15" aria-labelledby="related">
-        <div class="frame reg grid lg:grid-cols-12">
-          <div class="border-b border-rock/15 px-5 md:px-10 py-8 lg:col-span-4 lg:border-b-0">
-            <h2 id="related" class="font-serif text-3xl leading-tight font-light tracking-[-0.02em]">Related research</h2>
+      <section class="w-full border-b border-rock/15" aria-label="More research">
+        <div class="frame reg px-5 py-12 md:px-10 md:py-16">
+          <div class="mx-auto flex max-w-[42rem] flex-col gap-12">${
+						related.length
+							? `
+            <div>
+              <h2 class="${LABEL}">Related research</h2>
+              <ul class="mt-3">${related
+								.map(
+									(b) => `
+                <li class="border-b border-rock/15">
+                  <a href="${b.url}" class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8">
+                    <span class="font-serif text-xl leading-snug text-balance group-hover:text-amber-100">${esc(b.title)}</span>
+                    <time datetime="${b.date}" class="shrink-0 text-sm text-rock/70 sm:ml-auto">${formatDate(b.date)}</time>
+                  </a>
+                </li>`,
+								)
+								.join("")}
+              </ul>
+            </div>`
+							: ""
+					}${
+						pager
+							? `
+            <nav aria-label="Newer and older articles" class="grid gap-6 sm:grid-cols-2 sm:gap-10">${pager}
+            </nav>`
+							: ""
+					}
           </div>
-          <ul class="lg:col-span-8 lg:border-l lg:border-rock/15">${related.map(listItem).join("")}
-          </ul>
         </div>
       </section>`
-		: ""
-}${
-	pager
-		? `
-      <nav class="w-full border-b border-rock/15" aria-label="More articles">
-        <div class="frame grid gap-px bg-rock/15 sm:grid-cols-2">${pager}
-        </div>
-      </nav>`
 		: ""
 }
     </main>
