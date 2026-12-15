@@ -22,11 +22,11 @@ The three key components of Continuum Chain are:
 3.  ContBFT - custom consensus layer, to lock in the state transition computed by the above 2 layers with economic finality.
     
 
-**I. A Taxonomy of transaction inclusion & sequencing rules**
+## I. A Taxonomy of transaction inclusion & sequencing rules
 
 The method by which a blockchain determines the exact order of operations in a block is a primary battleground for network performance, fairness, and MEV. Across Layer 1 ecosystems, networks handle sequencing through two fundamentally different paradigms: **Protocol-Enshrined Rules** and **Validator-Side (Non-Binding) Rules**.
 
-**A. Enshrined Ordering vs Validator Determined Ordering**
+### A. Enshrined Ordering vs Validator Determined Ordering
 
 We’ve discussed this in past articles, but the difference bears repeating.
 
@@ -37,18 +37,19 @@ We’ve discussed this in past articles, but the difference bears repeating.
 
 Today, Hyperliquid is the only major L1 with a fully enshrined ordering rule (i.e., maker priority).
 
-**Out-of-Protocol ordering**
+### Out-of-Protocol ordering
 
 Blockchains like Solana let validators pick ordering rules. This has led to the growth of a fragmented, hotly contested variety of ordering rules preferred by different validators. Here is a quick outline of various block packing rules on Solana, by rough market share, for comparison.
 
-**III. Guarantees offered by Continuum**  
+## III. Guarantees offered by Continuum
+
 Continuum chain offers the following guarantees, backed by strong cryptographic/consensus assumptions (as explained in each sub-part in future articles/ whitepaper):  
 \> Fast inclusion: Transactions are included within ~2-3ms of receipt. Systematic delay / failure to include is a slashable offence.  
 \> Verifiable, Blind ordering: Transactions are timelock encrypted - when committing to the ordering of transactions, the leader is blind to the contents - ensuring no content based reordering/MEV is possible.  
 \> Fast effective finality: once the leader commits to a transaction queue (and produces a signed receipt), the ordering is final; and the updated state can be calculated immediately. Fast, rolling finality is a key feature as opposed to block/batch based delays on other chains, which allow the leader to wait and “late pack” blocks, to maximise extracted MEV.  
 \> Deterministic execution: The ContCore Execution layer is purely deterministic given a canonical sequence of ticks/transactions. This ensures that all full nodes can precompute the updated chain state in real time/ on a continuous basis, without waiting for “canonical” execution, or worrying about any divergences.
 
-**II. From Blocks to Rolling Execution**
+## II. From Blocks to Rolling Execution
 
 The smallest unit of time over which blockchains enforce binding rules today, is the **block.** Protocol consensus is designed, at a high level, to ensure two things:  
 1\. The canonical arrangement of blocks in a chain  
@@ -66,7 +67,7 @@ Continuum aims to eliminate the leeway, and enshrine behaviour rules at roughly 
 
 The method by which we do this is called **Proof of Sequence**. It’s explained in the next article.
 
-**IV. Note on Effective Finality and Continuous Block Building**
+## IV. Note on Effective Finality and Continuous Block Building
 
 i) Soft Confirmations Today  
 Today, solana validators can offer soft confirmation, together with POH hashing, that fixes the ordering position of the transaction, as well as indicates likely inclusion - often within 10s of ms from transaction receipt.  
@@ -81,7 +82,8 @@ Per Contra, on continuum, leaders are *required* to include incoming transaction
   
 Today, models requiring real-time inclusion of transactions default to an entirely trusted, centralised sequencer - eg. Megaeth, lighter, etc. There is no consensus based approach to enshrining real-time inclusion and ordering of transactions - attempts like FOCIL operate at an entirely different temporal resolution, and TEE based approaches are subject to much weaker trust assumptions (eg. no physical access to machines.)
 
-**V. Current Status**  
+## V. Current Status
+
 Continuum is live on public testnet! To checkout the transactions being processed in real time, view our explorer at https://continuum.wtf/  
 You can also request to participate as a validator or full node, via this form:  
   

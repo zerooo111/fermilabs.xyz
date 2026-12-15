@@ -423,6 +423,10 @@ a {
 	font-weight: 500;
 }
 
+.article-body .anchor::before {
+	content: "#";
+}
+
 .article-body .anchor {
 	margin-left: 0.35em;
 	color: rgb(248 247 231 / 0.65);
@@ -514,6 +518,29 @@ a {
 .article-body figure {
 	max-width: 60rem;
 	margin-block: 2em;
+}
+
+/* Tables scroll sideways on narrow screens instead of widening the page */
+.article-body table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	margin: 1.6em 0;
+	border-collapse: collapse;
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+}
+
+.article-body :is(th, td) {
+	padding: 0.5em 0.9em 0.5em 0;
+	border-bottom: 1px solid rgb(248 247 231 / 0.12);
+	text-align: left;
+	vertical-align: top;
+}
+
+.article-body th {
+	font-weight: 500;
+	color: rgb(248 247 231 / 0.65);
 }
 
 /* Images sit flush and left-aligned: up to the content width, or their own

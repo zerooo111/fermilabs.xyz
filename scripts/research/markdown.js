@@ -54,7 +54,8 @@ md.renderer.rules.heading_open = (tokens, i, options, env, self) => {
 
 md.renderer.rules.heading_close = (tokens, i, options, env, self) => {
 	const id = tokens[i - 2].attrGet("id");
-	return `<a class="anchor" href="#${id}" aria-label="Link to this section">#</a>${self.renderToken(tokens, i, options)}`;
+	// The "#" is drawn by CSS so it stays out of the heading's text for readers and crawlers.
+	return `<a class="anchor" href="#${id}" aria-label="Link to this section"></a>${self.renderToken(tokens, i, options)}`;
 };
 
 md.renderer.rules.image = (tokens, i, _options, env) => {

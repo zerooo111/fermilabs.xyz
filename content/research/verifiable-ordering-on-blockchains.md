@@ -72,7 +72,7 @@ The full architecture of the Continuum Blockchain also includes the following ke
   
 This article was focused on the Proof Of Sequence layer. Other components to be explored in upcoming articles.  
   
-**Comparison: Fair ordering approaches in blockchains today**
+## Comparison: Fair ordering approaches in blockchains today
 
 The goal of eliminating discretionary reordering by leaders and sequencers has existed for a while. Earlier work has explored auctions, decentralized committees, threshold encryption, formal consensus extensions, and shared sequencing layers.  
   
@@ -82,28 +82,34 @@ ii) the resolution of time the ordering is guaranteed at - POSq uses sub 1ms tim
   
 Here we outline some of the other key approaches to “Fair Ordering” in blockchains -
 
-**1\. Private Order Flow and MEV Auctions**  
+### 1\. Private Order Flow and MEV Auctions
+
 Flashbots Auction (2020 onward) introduced sealed-bid bundle submission via private RPCs, allowing users and searchers to express preferred ordering without exposing transactions to the public mempool. This decoupled MEV extraction from block proposal and reduced generalized frontrunning for participating flows. SUAVE (Single Unifying Auction for Value Expression, Flashbots 2022) generalizes the concept into a plug-and-play L0 network: users submit signed *preference expressions* (intents or conditional bundles) rather than raw transactions; a decentralized network of executors and builders competes in a unified cross-domain auction to deliver optimal execution while sharing MEV surplus. These systems redistribute value effectively and provide pre-confirmation privacy, but the sequencer or builder still sees plaintext content before final ordering and can therefore perform targeted reordering or selective inclusion for profit.
 
-**2\. Decentralized Oracle-Based Sequencing**  
+### 2\. Decentralized Oracle-Based Sequencing
+
 Chainlink Fair Sequencing Services (FSS, proposed 2020, integrated with Arbitrum and others) replaces a single sequencer with a decentralized oracle network (DON). Nodes ingest transactions (or monitor the mempool), reach consensus on arrival order, attach nonces or batch them, and forward the ordered stream to the target contract or rollup. FSS is explicitly policy-agnostic: it supports simple first-come-first-served, threshold decryption after ordering, or the stronger Aequitas ordering rule (if a supermajority of nodes received tx₁ before tx₂, tx₁ cannot be delivered after tx₂). Phase-one deployments use encryption to hide content during ordering; phase-two adds Aequitas for receive-time fairness. FSS demonstrably lowers gas costs and MEV on rollups but inherits the latency of multi-party consensus (typically hundreds of milliseconds to seconds) and requires an honest-majority oracle committee.
 
-3.  **Threshold Encryption and Encrypted Mempools**  
-    Shutter Network lets users encrypt transactions under a threshold scheme managed by a Keypers committee. Builders commit to inclusion of ciphertexts blindly; after ordering is finalized, a threshold of Keypers releases decryption shares. Analogous systems include Ferveo (Anoma), Helix, and the FAIR protocol (SKALE, Proof-of-Encryption consensus). These approaches elegantly blind content against targeted censorship and frontrunning while preserving deterministic execution post-decryption. Trade-offs include key-generation and decryption overhead, DoS attack surface on the committee, and the absence of fine-grained verifiable timestamps ordering remains block- or slot-based rather than continuous.  
-    Solana’s upcoming MCP approach, in some designs, also includes threshold encryption. However, as with any distributed, trustless system, having a collective notion of “time” across different validators is nearly impossible.
-    
+### 3\. Threshold Encryption and Encrypted Mempools
 
-3.  **Consensus-Level Order-Fairness Protocols**  
-    Academic work has formalized *order-fairness* as a third property alongside consistency and liveness. Aequitas (2020) introduced γ-batch (block-order) fairness: if ≥γ fraction of nodes receive tx₁ before tx₂, tx₁ cannot appear in a later block (cycles are collapsed into the same block via dependency graphs built from FIFO-broadcast logs). The protocol is a black-box compiler over any existing BFT primitive and works in both synchronous and asynchronous models (f < n/3 or weaker).  
-      
-    Themis (2021) refines this into a faster leader-based, partially-synchronous design achieving the same γ-batch guarantee with improved communication complexity and practical latency. Subsequent variants (Rashnu, Quick-order-fairness, DAG-based extensions) optimize further. These protocols deliver the strongest cryptographic guarantees for receive-order fairness in permissioned or consortium settings; however, they incur O(n²) communication in the worst case, and tolerate only modest Byzantine fractions. In effect, the ordering resolution is once again >2\*RTT between validators, leading to ~500ms + ordering granularity for geo distributed validators.
-    
-4.  **Shared Sequencers and Hybrid Designs**  
-    Espresso Sequencer (2024 onward), Radius, and Astria provide decentralized shared sequencing as a service for rollups: HotShot consensus (or equivalent) plus builder-exchange protocols allow specialized builders to propose ordered bundles while the sequencer network only certifies availability and ordering. Espresso explicitly supports encrypted mempools and fair-ordering plugins (including Timeboost—an auction for “time-advantage” slots on top of FCFS). These layers improve liveness and censorship resistance over single-sequencer rollups and enable cross-rollup atomicity, yet they remain slot-based (no continuous 100 μs ticks), rely on committee decentralization for fairness.
-    
-5.  **VDF and Pure Time-Based Approaches**  
-    Solana’s Proof-of-History provides continuous hash-chained timestamps but offers no content blinding—leaders see and can reorder plaintext. Standalone VDF timelocks (e.g., StarkWare VeedDo, Chia Timelords) enforce commit-reveal delays measured in minutes, far too slow for real-time markets.
-    
+Shutter Network lets users encrypt transactions under a threshold scheme managed by a Keypers committee. Builders commit to inclusion of ciphertexts blindly; after ordering is finalized, a threshold of Keypers releases decryption shares. Analogous systems include Ferveo (Anoma), Helix, and the FAIR protocol (SKALE, Proof-of-Encryption consensus). These approaches elegantly blind content against targeted censorship and frontrunning while preserving deterministic execution post-decryption. Trade-offs include key-generation and decryption overhead, DoS attack surface on the committee, and the absence of fine-grained verifiable timestamps ordering remains block- or slot-based rather than continuous.  
+Solana’s upcoming MCP approach, in some designs, also includes threshold encryption. However, as with any distributed, trustless system, having a collective notion of “time” across different validators is nearly impossible.
+
+
+### 4\. Consensus-Level Order-Fairness Protocols
+
+Academic work has formalized *order-fairness* as a third property alongside consistency and liveness. Aequitas (2020) introduced γ-batch (block-order) fairness: if ≥γ fraction of nodes receive tx₁ before tx₂, tx₁ cannot appear in a later block (cycles are collapsed into the same block via dependency graphs built from FIFO-broadcast logs). The protocol is a black-box compiler over any existing BFT primitive and works in both synchronous and asynchronous models (f < n/3 or weaker).  
+  
+Themis (2021) refines this into a faster leader-based, partially-synchronous design achieving the same γ-batch guarantee with improved communication complexity and practical latency. Subsequent variants (Rashnu, Quick-order-fairness, DAG-based extensions) optimize further. These protocols deliver the strongest cryptographic guarantees for receive-order fairness in permissioned or consortium settings; however, they incur O(n²) communication in the worst case, and tolerate only modest Byzantine fractions. In effect, the ordering resolution is once again >2\*RTT between validators, leading to ~500ms + ordering granularity for geo distributed validators.
+
+### 5\. Shared Sequencers and Hybrid Designs
+
+Espresso Sequencer (2024 onward), Radius, and Astria provide decentralized shared sequencing as a service for rollups: HotShot consensus (or equivalent) plus builder-exchange protocols allow specialized builders to propose ordered bundles while the sequencer network only certifies availability and ordering. Espresso explicitly supports encrypted mempools and fair-ordering plugins (including Timeboost—an auction for “time-advantage” slots on top of FCFS). These layers improve liveness and censorship resistance over single-sequencer rollups and enable cross-rollup atomicity, yet they remain slot-based (no continuous 100 μs ticks), rely on committee decentralization for fairness.
+
+### 6\. VDF and Pure Time-Based Approaches
+
+Solana’s Proof-of-History provides continuous hash-chained timestamps but offers no content blinding—leaders see and can reorder plaintext. Standalone VDF timelocks (e.g., StarkWare VeedDo, Chia Timelords) enforce commit-reveal delays measured in minutes, far too slow for real-time markets.
+
 
 These systems show interesting approaches to limiting discretionary windows of reordering for block builders. However, they all either (i) require full decentralization of the sequencer (adding unacceptable latency), (ii) reveal content before ordering is finalized, or (iii) operate at block granularity without cryptographically attested sub-millisecond receipt timestamps.  
   
