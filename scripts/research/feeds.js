@@ -15,6 +15,7 @@ export function sitemap(articles) {
 		...articles
 			.filter((a) => a.external && a.url.startsWith("/"))
 			.map((a) => ({ loc: `${SITE}${a.url}`, lastmod: a.updated, priority: "0.6" })),
+		...articles.filter((a) => a.pdf).map((a) => ({ loc: `${SITE}${a.pdf}`, lastmod: a.updated, priority: "0.6" })),
 		{ loc: `${SITE}/whitepaper.pdf`, priority: "0.6" },
 	];
 	return `<?xml version="1.0" encoding="UTF-8"?>

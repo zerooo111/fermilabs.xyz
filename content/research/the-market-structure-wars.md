@@ -17,7 +17,8 @@ First, some facts everyone can agree on. The bulk of global trading today is con
 
 ![Share of UK equity trading volume by mechanism, November 2017 to March 2018: CLOB, continuous auction, systematic internalisers, hidden, OTC, dark and periodic auctions](/research/img/the-market-structure-wars/1.webp)
 
-**TradFi Status Quo**  
+## TradFi Status Quo
+
 Here, as can be seen, around 50% of trading volumes settles on CLOBs, and a further 25% settles via “Continuous Auction”, which also represents CLOBs, but other than the “canonical” main limit orderbook on which equities are traded. Net, over 75% of traded volumes are on CLOBs in the UK.  
   
 Out of the remainder, we can see an increasing share of ~10% being processed by “Systemic Internalizers”, which have been eating market share away from OTC venues and dark pools - which together represents a further 5-10% of market share. Finally, “periodic auctions”, under which many strategies like Frequent Batch Auctions (FBAs) fall, represent a sub-5% share of total traded volumes.  
@@ -30,7 +31,7 @@ The graphs below show a slight decline in on-exchange volumes in the US, and a c
 
 ![Off-exchange share of US equity volume, ATS and non-ATS, 2020 to 2025](/research/img/the-market-structure-wars/3.webp)
 
-**DeFi status quo**
+## DeFi status quo
 
 *Discretionary ordering*: This is the default without any protocol enshrined ordering. Ethereum and Solana essentially adopt this. Discretionary ordering leads to various forms of MEV, such as MEV-boost or Jito bundles. We’ve seen arguments that validators should adopt certain, non-extractive rules “for the long term health of the network” \[3\]. These solutions which are expected to be adopted via the goodwill of validators have so far seen a bit of adoption, but remains far from the majority effective sequencing rules on these chains.  
   
@@ -38,7 +39,7 @@ The graphs below show a slight decline in on-exchange volumes in the US, and a c
   
 *Priority Fee auctions/PBS*: A straightforward approach used on Ethereum where builders compete in a sealed bid auction to propose orderings for a block. It is a subset of discretionary ordering, that “democratises” extractable value by giving many builders the opportunity to build a more profitable arrangement of transactions.  
   
-**Proposed Solutions**
+## Proposed Solutions
 
 *Protocol Enshrined Ordering*: A key claim of this article is that a blockchain cannot win significant orderflow without ensuring a specific ordering rule. The evidence for this claim comes largely from the market for orderbook based perps DEXes today- they largely consist of Hyperliquid, and a bunch of single sequenced L2s and “hybrid” off chain orderbooks with onchain matching. Fully onchain perps DEXes on L1s like Solana have not even supported enough trading volume to break the top 10.[\[1\]](https://defillama.com/perps)
 
@@ -48,7 +49,7 @@ The graphs below show a slight decline in on-exchange volumes in the US, and a c
 
 *Pure FIFO*: Pure FIFO (strict arrival-time ordering) is the only structure where no participant has systematic informational or reactive advantage over others. Every tx/maker/taker is treated equally by submission time; there is no mechanism to “see more” or act “later” before committing. This eliminates last look advantages. The ultimate aim of this article is to defend pure FIFO as the ideal protocol enshrined ordering rule. Below, we contrast market structure under FIFO with other, key proposed solutions.  
   
-**FIFO vs FBA**
+## FIFO vs FBA
 
 People often like to cite academic papers (like this famous *[Budish et al](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2388265)* paper), for arguing for the theoretical superiority of FBA, why it gives rise to greater fairness, and why it removes “wasteful” latency wars.  
   
@@ -56,19 +57,21 @@ The strongest counterargument is straightforwardly empirical. FBAs have been tri
   
 Theoretically too, the last look problem remains with any non-FIFO approach - with defined auction boundaries (say 50ms or 150ms), makers bidding on the batch have additional information about price movement, as well as the content of the batch, before making the final decision on price. This “*last look*” privileges makers, and as a result prevents true price discovery from happening on such a venue.\[2\]
 
-**FIFO vs Priority Ordering**
+## FIFO vs Priority Ordering
 
 Articles such as [this one](https://www.paradigm.xyz/2024/06/priority-is-all-you-need) by @DanRobinson & @davewhite argue that a *protocol enshrined ordering rule*, that dictates that orders must be sorted by descending priority fee within a block, solves many of the issues with discretionary ordering.\[3\] The problem is that priority fees bid up the median cost of rapid inclusion for all participants. Downstream of this, the cost of rapidly updating quotes becomes prohibitive. Market makers internalize this by quoting wider spreads, and quoting less often. It is clear how this is sub-optimal for creating the most liquid markets with the tightest spreads.  
   
 The article also cites FCFS ordering as a competitor, but states “*First come, first served is difficult to enforce or even define in a real network environment with more than one validator*.” We provide an in depth architecture for implementing FCFS on blockchains in our next article. A secondary argument favouring priority ordering over FCFS cites [Budish et al.](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2388265), which we have already rebutted above with empirical data.
 
-**FIFO vs Maker Priority**
+## FIFO vs Maker Priority
 
 Maker priority is definitely a major improvement on discretionary ordering - so much so that it spawned the first truly successful fully onchain perps product, Hyperliquid**.** While the factors for their success may be multifaceted, its probably not too controversial to claim the converse - they likely wouldn’t have succeeded had they not adopted this innovative form of protocol enshrined ordering, where makers were prioritised within blocks.  
   
 So what’s wrong with maker priority? It reduces the expressiveness of markets, and prevents all sorts of market actors from interacting organically with each other on equal footing. Hyperliquid’s founder says this bias is good, it keeps out “toxic flow” like HFT and prop traders. Decades of tradFi research however shows that such traders are in fact integral to the price discovery process; and that their participation increases liquidity and reduces effective spreads significantly. \[4\]  
 
-**Appendix 1: PFOF and propAMMs** : while not strictly in the domain of ordering rules for “lit” onchain orderbooks, I include this as a non-negligible portion of both tradfi and onchain trading has been moving towards a PFOF model.  
+## Appendix 1: PFOF and propAMMs
+
+While not strictly in the domain of ordering rules for “lit” onchain orderbooks, I include this as a non-negligible portion of both tradfi and onchain trading has been moving towards a PFOF model.  
   
 First, PFOF doesn’t allow price discovery. Functionally, the goal of PFOF is to rapidly sync market prices on a venue , to an externally obtained “source of truth” price, such as a lit orderbook.  
   
@@ -76,14 +79,15 @@ Second, as argued [here](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=407
   
 Our stance is PFOF created segmentation is destructive to liquidity and spreads. [\[6\]](https://www.sec.gov/files/dera_wp_payment-order-flow-2501.pdf) [\[7\]](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=270930)
 
-**Appendix 2: A note on MCP:**  
+## Appendix 2: A note on MCP
+
 Multiple Concurrent proposers (MCP) is not exactly an ordering rule: it’s more a two tiered inclusion system, which can be paired with any of the above ordering rules. Structurally, it means that many proposers include transactions, and then (after deduplication), they are merged into a single timeline, based on a given rule - such as priority fees, FBA, or FIFO (if there is a collective sense of time). geo-distributed MCP trades off reduced inclusion latency, for increased state update latency.  
   
 The critical issue with MCP is the increased state update latency. All participants have to wait >200ms in the best case, for global propagation, merging of timelines, and consensus, before learning about what happened to their transaction, what the latest price is, etc. This is arguably much too slow for price discovery. In any case, the ordering rule in MCP defaults to priority fee auction or FBA, with the problems already discussed above.
 
   
   
-**References**
+## References
 
 \[1\] [https://defillama.com/perps](https://defillama.com/perps)  
 \[2\]  

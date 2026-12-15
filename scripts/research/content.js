@@ -1,6 +1,6 @@
 // Research articles: Markdown files in content/research, one per article.
 // Frontmatter: title, subtitle, description, summary, date, updated, author,
-// topics, substack. A file with `href` and no body (e.g. a PDF paper) is
+// topics, substack, pdf (a full paper the page summarises). A file with `href` and no body (e.g. a PDF paper) is
 // listed on the research page but gets no page of its own.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -76,6 +76,7 @@ export function loadArticles(root) {
 				author: AUTHORS[data.author] ?? { name: data.author, url: SITE, sameAs: [] },
 				topics: data.topics ?? [],
 				substack: data.substack || "",
+				pdf: data.pdf || "",
 				external,
 				url: external ? data.href : `/research/${slug}/`,
 				markdown: content.trim(),

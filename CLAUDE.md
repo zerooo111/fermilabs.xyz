@@ -95,6 +95,7 @@ updated: 2026-12-10               # optional, when the content changes materiall
 author: Seldon                    # an entry in AUTHORS in scripts/research/content.js
 topics: [market-microstructure]   # ids from TOPICS in scripts/research/content.js
 substack: https://seldonfromfermi.substack.com/p/<slug>   # optional
+pdf: /research/<slug>.pdf         # optional, a full paper this page summarises (listed in the sitemap)
 ---
 
 Body in Markdown. Use ## for sections (they become the table of contents).
